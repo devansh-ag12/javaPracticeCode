@@ -3,9 +3,11 @@ public class arrays {
         int[] nums = { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
         // reverse(nums);
         // for(int i = 0; i < nums.length; i++){
-        //     System.out.print(nums[i]+" ");
+        // System.out.print(nums[i]+" ");
         // }
-        pairsInAnArray(nums);
+        // pairsInAnArray(nums);
+        // printSubarrays(nums);
+        System.out.println(maxSubarraySumKA(nums));
     }
 
     public static int linearSearch(int[] arr, int key) {
@@ -34,9 +36,10 @@ public class arrays {
         return -1;
     }
 
-    public static void reverse(int[] arr){
-        int first = 0;int last = arr.length-1;
-        while(first<last){
+    public static void reverse(int[] arr) {
+        int first = 0;
+        int last = arr.length - 1;
+        while (first < last) {
             int temp = arr[last];
             arr[last] = arr[first];
             arr[first] = temp;
@@ -45,19 +48,78 @@ public class arrays {
         }
     }
 
-    public static void pairsInAnArray(int[] arr){
+    public static void pairsInAnArray(int[] arr) {
         int tpairs = 0;
-        for (int i = 0; i<arr.length; i++){
+        for (int i = 0; i < arr.length; i++) {
             int currEl = arr[i];
-            
-            for (int j = i+1; j<arr.length; j++){
-                System.out.print("("+currEl+","+arr[j]+")");
+
+            for (int j = i + 1; j < arr.length; j++) {
+                System.out.print("(" + currEl + "," + arr[j] + ")");
                 tpairs++;
             }
             System.out.println();
         }
-        System.out.println("Total pairs = "+tpairs);
+        System.out.println("Total pairs = " + tpairs);
     }
 
-    
+    public static void printSubarrays(int[] arr) {
+        int tsubarr = 0;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i; j < arr.length; j++) {
+                for (int k = i; k <= j; k++) {
+                    System.out.print(arr[k]);
+
+                }
+                tsubarr++;
+                System.out.println();
+            }
+            System.out.println();
+        }
+        System.out.println("Total no. of subarrays is: " + tsubarr);
+    }
+
+    public static int maxSubarraySumBF(int[] arr) { // Bruteforce approach
+        int maxSum = Integer.MIN_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i; j < arr.length; j++) {
+                int curSum = 0;
+                for (int k = i; k <= j; k++) {
+                    curSum += arr[k];
+                }
+                if (curSum > maxSum) {
+                    maxSum = curSum;
+                }
+            }
+        }
+        return maxSum;
+    }
+
+    public static int maxSubarraySumPS(int[] arr) { // Prefix Sum
+        int[] prefixArr = new int[arr.length];
+        prefixArr[0] = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            prefixArr[i] = prefixArr[i - 1] + arr[i];
+        }
+        int maxSum = Integer.MIN_VALUE;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i; j < arr.length; j++) {
+                int curSum = i == 0 ? prefixArr[j] : prefixArr[j] - prefixArr[i - 1];
+                if (curSum > maxSum) {
+                    maxSum = curSum;
+                }
+            }
+        }
+        return maxSum;
+    }
+
+    public static int maxSubarraySumKA(int[] arr) {
+
+        int curSum = arr[0];
+        int maxSum = arr[0];
+        for (int i = 1; i < arr.length; i++) {
+            curSum = Math.max(arr[i], arr[i] + curSum);
+            maxSum = Math.max(maxSum, curSum);
+        }
+        return maxSum;
+    }
 }
