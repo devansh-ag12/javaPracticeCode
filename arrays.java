@@ -1,13 +1,14 @@
 public class arrays {
     public static void main(String[] args) {
-        int[] nums = { 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+        int[] nums = { 4, 2, 0, 6, 3, 2, 5 };
         // reverse(nums);
         // for(int i = 0; i < nums.length; i++){
         // System.out.print(nums[i]+" ");
         // }
         // pairsInAnArray(nums);
         // printSubarrays(nums);
-        System.out.println(maxSubarraySumKA(nums));
+        // System.out.println(maxSubarraySumKA(nums));
+        System.out.println(trappingRainwater(nums));
     }
 
     public static int linearSearch(int[] arr, int key) {
@@ -121,5 +122,26 @@ public class arrays {
             maxSum = Math.max(maxSum, curSum);
         }
         return maxSum;
+    }
+
+    // Important -- Trapping Rainwater
+    public static int trappingRainwater(int[] height) {
+        int n = height.length;
+        int[] leftMax = new int[n];
+        leftMax[0] = height[0];
+        for (int i = 1; i < n; i++) {
+            leftMax[i] = Math.max(leftMax[i - 1], height[i]);
+        }
+        int[] rightMax = new int[n];
+        rightMax[n - 1] = height[n - 1];
+        for (int i = n - 2; i >= 0; i--) {
+            rightMax[i] = Math.max(rightMax[i + 1], height[i]);
+        }
+        int trappedWater = 0;
+        for (int i = 0; i < height.length; i++) {
+            int waterLevel = Math.min(rightMax[i], leftMax[i]);
+            trappedWater += waterLevel - height[i];
+        }
+        return trappedWater;
     }
 }
