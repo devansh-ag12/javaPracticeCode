@@ -1,6 +1,6 @@
 public class arrays {
     public static void main(String[] args) {
-        int[] nums = { 4, 2, 0, 6, 3, 2, 5 };
+        int[] nums = { 7, 1, 5, 3, 6, 4 };
         // reverse(nums);
         // for(int i = 0; i < nums.length; i++){
         // System.out.print(nums[i]+" ");
@@ -8,7 +8,8 @@ public class arrays {
         // pairsInAnArray(nums);
         // printSubarrays(nums);
         // System.out.println(maxSubarraySumKA(nums));
-        System.out.println(trappingRainwater(nums));
+        // System.out.println(trappingRainwater(nums));
+        System.out.println(buyNSellStocks(nums));
     }
 
     public static int linearSearch(int[] arr, int key) {
@@ -143,5 +144,20 @@ public class arrays {
             trappedWater += waterLevel - height[i];
         }
         return trappedWater;
+    }
+
+    // IMP -- Buy & Sell stocks
+    public static int buyNSellStocks(int[] arr) {
+        int buyPrice = Integer.MAX_VALUE;
+        int maxProfit = 0;
+        for (int i = 0; i < arr.length; i++) {
+            if (buyPrice >= arr[i]) {
+                buyPrice = arr[i]; // TC = O(n)
+            } else {
+                int profit = arr[i] - buyPrice;
+                maxProfit = Math.max(profit, maxProfit);
+            }
+        }
+        return maxProfit;
     }
 }
