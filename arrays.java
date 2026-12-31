@@ -1,6 +1,6 @@
 public class arrays {
     public static void main(String[] args) {
-        int[] nums = { 7, 1, 5, 3, 6, 4 };
+        int[] nums = { 7, 1, 5, 3, 6, 4, 2, 5 };
         // reverse(nums);
         // for(int i = 0; i < nums.length; i++){
         // System.out.print(nums[i]+" ");
@@ -9,7 +9,8 @@ public class arrays {
         // printSubarrays(nums);
         // System.out.println(maxSubarraySumKA(nums));
         // System.out.println(trappingRainwater(nums));
-        System.out.println(buyNSellStocks(nums));
+        // System.out.println(buyNSellStocks(nums));
+        System.out.println(checkDuplicate(nums));
     }
 
     public static int linearSearch(int[] arr, int key) {
@@ -159,5 +160,18 @@ public class arrays {
             }
         }
         return maxProfit;
+    }
+
+    public static boolean checkDuplicate(int[] arr) {
+        // Given an integer array nums, return true if any value appears at least twice
+        // in the array, and return false if every element is distinct.
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i + 1; j < arr.length; j++) {
+                if (arr[i] == arr[j]) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
