@@ -1,4 +1,4 @@
-import java.util.*;
+// import java.util.*;
 public class patterns {
     public static void main(String[] args) {
         // hollow_rect(4, 9);

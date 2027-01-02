@@ -4,18 +4,21 @@ public class MatrixArrays {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Random ran = new Random();
-        int[][] mat = new int[3][3];
+        int[][] mat = new int[2][3];
         int num = 1;
         for (int i = 0; i < mat.length; i++) {
             for (int j = 0; j < mat[0].length; j++) {
-                mat[i][j] = num;
-                num++;
+                mat[i][j] = ran.nextInt(8);
             }
         }
         // System.out.println(diagSum(mat));
         printMat(mat);
         // spiralMatrix(mat);
-        searchInSortedMatrix(mat, 4);
+        // searchInSortedMatrix(mat, 4);
+        // System.out.println(numOf7sInMatrix(mat));
+        // elementsOf2ndRow(mat);
+        
+        printMat(transpose(mat));
     }
 
     public static void printMat(int[][] mat) {
@@ -86,7 +89,7 @@ public class MatrixArrays {
         int m = mat[0].length - 1;
         int i = n;
         int j = 0;
-        while (i>=0 && j<=m) {
+        while (i >= 0 && j <= m) {
             if (mat[i][j] == key) {
                 System.out.println("The indices are " + i + ", " + j);
                 return true;
@@ -98,5 +101,35 @@ public class MatrixArrays {
         }
         System.out.println("Not found!");
         return false;
+    }
+
+    // HW ques
+    public static int numOf7sInMatrix(int[][] arr) {
+        int tnum = 0;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[0].length; j++) {
+                if (arr[i][j] == 7) {
+                    tnum += 1;
+                }
+            }
+        }
+        return tnum;
+
+    }
+
+    public static void elementsOf2ndRow(int[][] arr) {
+        for (int i = 0; i < arr[1].length; i++) {
+            System.out.print(arr[1][i] + " ");
+        }
+    }
+
+    public static int[][] transpose(int[][] arr){
+        int result[][] = new int[arr[0].length][arr.length];
+        for(int i = 0; i<arr.length;i++){
+            for (int j = 0; j<arr[0].length;j++){
+                result[j][i] = arr[i][j];
+            }
+        }
+        return result;
     }
 }
