@@ -1,6 +1,6 @@
 public class arrays {
     public static void main(String[] args) {
-        int[] nums = { 7, 1, 5, 3, 6, 4, 2, 5 };
+        int[] nums = { 4,5,6,7,0,1,2,3 };
         // reverse(nums);
         // for(int i = 0; i < nums.length; i++){
         // System.out.print(nums[i]+" ");
@@ -10,7 +10,8 @@ public class arrays {
         // System.out.println(maxSubarraySumKA(nums));
         // System.out.println(trappingRainwater(nums));
         // System.out.println(buyNSellStocks(nums));
-        System.out.println(checkDuplicate(nums));
+        // System.out.println(checkDuplicate(nums));
+        System.out.println(searchInRotatedArray(nums, 4));
     }
 
     public static int linearSearch(int[] arr, int key) {
@@ -173,5 +174,31 @@ public class arrays {
             }
         }
         return false;
+    }
+
+    public static int searchInRotatedArray(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            if (arr[mid] == target) {
+                return mid;
+            }
+            if (arr[left] <= arr[mid]) {
+                if (arr[mid] > target && arr[left] <= target) {
+                    right = mid - 1;
+                } else {
+                    left = mid + 1;
+                }
+            } else {
+                if (arr[mid] < target && arr[right] >= target) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+            }
+        }
+        System.out.println(target + " does not found in the array");
+        return -1;
     }
 }
